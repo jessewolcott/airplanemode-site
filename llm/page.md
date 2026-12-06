@@ -28,11 +28,11 @@ landing page (`../airplanemode/portal/index.html`); keep them in step.
 | hero | `57-73` | eyebrow, h1, lead, buttons (`#setup`, GitHub), "Early days" note, three phone screenshots (`landing-signin`, `landing-online`, `guide-ask`), decorative (`aria-hidden`) |
 | `#features` | `75-113` | six feature cards with inline SVG icons |
 | `#setup` | `115-239` | device tabs, progress bar, two guides (R6S, GL.iNet) |
-| `#apps` | `241-293` | cards linking to the eleven app repos, mirroring the platform's `portal/apps.json` (names, descriptions, icons in `assets/icons/`) |
-| footer | `296-301` | links: platform, `docs/hardware.md`, `install.sh` (relative), this repo |
-| `<template id="tool-tpl">` | `304-339` | the config tool |
-| `#ui-strings` | `342-364` | the page's UI strings as JSON (translated per language, see i18n.md) |
-| script | `365` | `<script src="assets/site.js">`: everything interactive (shared by all languages) |
+| `#apps` | `241-297` | cards linking to the twelve app repos, mirroring the platform's `portal/apps.json` (names, descriptions, icons in `assets/icons/`) |
+| footer | `300-305` | links: platform, `docs/hardware.md`, `install.sh` (relative), this repo |
+| `<template id="tool-tpl">` | `308-343` | the config tool |
+| `#ui-strings` | `346-368` | the page's UI strings as JSON (translated per language, see i18n.md) |
+| script | `369` | `<script src="assets/site.js">`: everything interactive (shared by all languages) |
 
 `assets/drop.png` and `assets/admin-vpn-devices.png` exist but are not referenced by the
 page today.
