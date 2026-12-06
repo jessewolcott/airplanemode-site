@@ -75,6 +75,7 @@
       fmt(T["does.name"], { name: code("airplane.mode"), ip: esc(ip) }),
       fmt(T[f.rebind.checked ? "does.rebind-off" : "does.rebind-on"]),
       fmt(T[f.vpn.checked ? "does.wireguard" : "does.no-wireguard"]),
+      fmt(T["does.hotspot"], { name: code("airplane.mode-…") }),
       fmt(T[device === "nanopi-r6s" ? "does.apps-model" : "does.apps"]),
       fmt(T["does.password"]),
     ];

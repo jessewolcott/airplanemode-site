@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>インストーラーを実行する</h3><label class="check"><input type="checkbox"> 完了</label></div>
             <div class="step-body">
-              <p>ターミナルを開き（Windows なら PowerShell、Mac なら「ターミナル」）、<code class="ssh">ssh root@192.168.2.1</code> で接続してから、下のコマンドを貼り付けます。ルーターをチェックしてすべてをインストールし（約 3.8 GB）、最後に管理者パスワードを表示します。</p>
+              <p>ターミナルを開き（Windows なら PowerShell、Mac なら「ターミナル」）、<code class="ssh">ssh root@192.168.2.1</code> で接続してから、下のコマンドを貼り付けます。ルーターをチェックしてすべてをインストールし（約 3.8 GB）、最後に管理者パスワードと、ホットスポットの名前とパスワードを表示します。ホットスポットの名前が変わった場合、そのホットスポットにつないでいるパソコンは最後に切断されます。新しいネットワークにつなぎ直してください。</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>ホットスポットに名前をつける</h3><label class="check"><input type="checkbox"> 完了</label></div>
+            <div class="step-head"><h3>ホットスポットにつなぐ</h3><label class="check"><input type="checkbox"> 完了</label></div>
             <div class="step-body">
-              <p><a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> を開き、インストーラーが表示したパスワードでログインして、ホットスポットの名前とパスワードを決めます。以後、どこへ行っても端末が自動でつながります。</p>
+              <p>スマホやノートパソコンをホットスポットにつなぎます。名前は <code>airplane.mode-</code> のあとに本体の MAC アドレスの末尾が付いたもので（すでに名前をつけていた場合はそのまま）、パスワードはインストーラーが表示したものです。以後、どこへ行っても端末が自動でつながります。</p>
+              <p>名前やパスワードは、管理画面 <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> でいつでも変更できます。ログインには、インストーラーが表示した管理者パスワードを使います。</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>インストーラーを実行する</h3><label class="check"><input type="checkbox"> 完了</label></div>
             <div class="step-body">
-              <p>同じシェルに下のコマンドを貼り付けます。ルーターをチェックしてすべてをインストールし、最後に管理者パスワードを表示します。</p>
+              <p>同じシェルに下のコマンドを貼り付けます。ルーターをチェックしてすべてをインストールし、最後に管理者パスワードと、ホットスポットの名前とパスワードを表示します。ホットスポットの名前が変わった場合、そのホットスポットにつないでいるパソコンは最後に切断されます。新しいネットワークにつなぎ直してください。</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>ホットスポットに名前をつけ、リピーターは1つだけ使う</h3><label class="check"><input type="checkbox"> 完了</label></div>
+            <div class="step-head"><h3>ホットスポットにつなぎ、リピーターは1つだけ使う</h3><label class="check"><input type="checkbox"> 完了</label></div>
             <div class="step-body">
-              <p><a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> を開いてログインします。GL.iNet には上流の Wi-Fi も変更する独自のリピーター画面があるので、それか AirplaneMode の <b>Internet source</b> パネルのどちらか一方だけを使ってください。</p>
+              <p>端末をホットスポットにつなぎます。名前は <code>airplane.mode-</code> のあとに本体の MAC アドレスの末尾が付いたもので（すでに名前をつけていた場合はそのまま）、パスワードはインストーラーが表示したものです。名前やパスワードは、管理画面 <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> でいつでも変更できます。</p>
+              <p>GL.iNet には上流の Wi-Fi も変更する独自のリピーター画面があるので、それか AirplaneMode の <b>Internet source</b> パネルのどちらか一方だけを使ってください。</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "DNS リバインディング保護はオンのまま",
   "does.wireguard": "自宅 VPN 用に WireGuard をインストール",
   "does.no-wireguard": "WireGuard はインストールしない",
+  "does.hotspot": "ファームウェアの初期設定のホットスポット名を {name} に変え、新しいパスワードを設定（自分でつけた名前はそのまま）",
   "does.apps-model": "アプリと言語モデルをダウンロードして起動し、管理画面がルーターを操作できるか確認",
   "does.apps": "アプリをダウンロードして起動し、管理画面がルーターを操作できるか確認",
-  "does.password": "管理者パスワードを表示"
+  "does.password": "管理者パスワードと、ホットスポットの名前とパスワードを表示"
 }
 </script>
 <script src="../assets/site.js"></script>

@@ -19,7 +19,30 @@ TARBALL=https://codeload.github.com/jessewolcott/airplanemode/tar.gz/refs/heads
 say()  { printf '\033[1;33m==>\033[0m %s\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
-die()  { printf '\n\033[31mStopped:\033[0m %s\n' "$*" >&2; exit 1; }
+die()  { printf '\n\033[31mStopped:\033[0m %s\n' "$*" >&2; wifi_note >&2; exit 1; }
+
+WIFI_PENDING=/tmp/airplanemode-wifi-pending   # router-setup.sh renamed the hotspot, not switched yet
+
+# The first hotspot on the LAN: "name<TAB>password" (password empty for an open one).
+hotspot() {
+	for s in $(uci -q show wireless | sed -n "s/^wireless\.\([^.=]*\)=wifi-iface$/\1/p"); do
+		[ "$(uci -q get "wireless.$s.mode")" = ap ] && [ "$(uci -q get "wireless.$s.network")" = lan ] || continue
+		[ "$(uci -q get "wireless.$s.disabled")" = 1 ] && continue
+		printf '%s\t%s\n' "$(uci -q get "wireless.$s.ssid")" "$(uci -q get "wireless.$s.key")"
+		return 0
+	done
+	return 0
+}
+
+# Stopped after router-setup.sh renamed the hotspot: say what it will be. It switches at the
+# next Wi-Fi restart (a reboot, or the end of a later run of this installer).
+wifi_note() {
+	[ -f "$WIFI_PENDING" ] || return 0
+	h=$(hotspot)
+	[ -n "$h" ] || return 0
+	printf '  Note: the hotspot becomes "%s" (password %s) the next time the Wi-Fi restarts.\n' \
+		"$(printf '%s' "$h" | cut -f1)" "$(printf '%s' "$h" | cut -f2)"
+}
 
 usage() {
 	cat <<'EOF'
@@ -209,8 +232,10 @@ configure() {
 }
 
 setup_router() {
-	say "Preparing the router (limited login, DNS, Ethernet first, WireGuard)"
-	( cd "$DIR" && KEEP_REBIND_PROTECTION=$KEEP_REBIND SKIP_WIREGUARD=$NO_WG sh scripts/router-setup.sh ) \
+	say "Preparing the router (limited login, DNS, Ethernet first, WireGuard, hotspot name)"
+	# DEFER_WIFI_RELOAD: a renamed hotspot switches over in finish(), not now, so an SSH
+	# session over the old hotspot survives the downloads.
+	( cd "$DIR" && KEEP_REBIND_PROTECTION=$KEEP_REBIND SKIP_WIREGUARD=$NO_WG DEFER_WIFI_RELOAD=1 sh scripts/router-setup.sh ) \
 		|| die "router setup failed (see above)."
 }
 
@@ -255,8 +280,20 @@ finish() {
 	printf '  Open    http://airplane.mode:%s       (or http://%s:%s)\n' "$port" "$ip" "$port"
 	printf '  Admin   http://airplane.mode:%s/admin/\n' "$port"
 	[ -n "$pw" ] && printf '  Admin password: \033[1m%s\033[0m   (write it down; it is also in %s/.env)\n' "$pw" "$DIR"
-	printf '\n  Next: open the admin panel, rename your hotspot and give it a password.\n'
+	h=$(hotspot)
+	if [ -n "$h" ]; then
+		printf '  Wi-Fi   \033[1m%s\033[0m' "$(printf '%s' "$h" | cut -f1)"
+		key=$(printf '%s' "$h" | cut -f2)
+		if [ -n "$key" ]; then printf '   password: \033[1m%s\033[0m\n' "$key"; else printf '   (open, no password)\n'; fi
+	fi
+	printf '\n  Rename the hotspot or change its password any time in the admin panel.\n'
 	printf '  Update later: run this installer again, or sh %s/scripts/update.sh\n\n' "$DIR"
+	if [ -f "$WIFI_PENDING" ]; then
+		rm -f "$WIFI_PENDING"
+		printf '  \033[1mThe Wi-Fi switches to the new name in 10 seconds.\033[0m If this terminal is on the\n'
+		printf '  hotspot, it will disconnect: join the network above with its password.\n\n'
+		( sleep 10; wifi reload ) >/dev/null 2>&1 </dev/null &
+	fi
 }
 
 main() {

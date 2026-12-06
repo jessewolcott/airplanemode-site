@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>Avvia l'installer</h3><label class="check"><input type="checkbox"> fatto</label></div>
             <div class="step-body">
-              <p>Apri un terminale (PowerShell su Windows, Terminale su Mac), collegati con <code class="ssh">ssh root@192.168.2.1</code> e incolla questo. Controlla il router, installa tutto (circa 3,8 GB) e alla fine mostra la tua password di amministratore.</p>
+              <p>Apri un terminale (PowerShell su Windows, Terminale su Mac), collegati con <code class="ssh">ssh root@192.168.2.1</code> e incolla questo. Controlla il router, installa tutto (circa 3,8 GB) e alla fine mostra la tua password di amministratore e il nome e la password dell'hotspot. Se ha rinominato l'hotspot e il tuo computer è collegato lì, alla fine si disconnetterà: collegati alla nuova rete.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>Dai un nome al tuo hotspot</h3><label class="check"><input type="checkbox"> fatto</label></div>
+            <div class="step-head"><h3>Collegati al tuo hotspot</h3><label class="check"><input type="checkbox"> fatto</label></div>
             <div class="step-body">
-              <p>Apri <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, accedi con la password mostrata dall'installer e dai al tuo hotspot un nome e una password. Da lì in poi i tuoi dispositivi se lo ricordano, ovunque tu vada.</p>
+              <p>Collega telefoni e portatili all'hotspot: si chiama <code>airplane.mode-</code> seguito dalla parte finale dell'indirizzo MAC del box (a meno che tu non gli avessi già dato un nome), con la password mostrata dall'installer. Da lì in poi i tuoi dispositivi se lo ricordano, ovunque tu vada.</p>
+              <p>Puoi rinominarlo o cambiarne la password quando vuoi nel pannello di amministrazione: <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, accedendo con la password di amministratore mostrata dall'installer.</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>Avvia l'installer</h3><label class="check"><input type="checkbox"> fatto</label></div>
             <div class="step-body">
-              <p>Incolla questo nella stessa shell. Controlla il router, installa tutto e alla fine mostra la tua password di amministratore.</p>
+              <p>Incolla questo nella stessa shell. Controlla il router, installa tutto e alla fine mostra la tua password di amministratore e il nome e la password dell'hotspot. Se ha rinominato l'hotspot e il tuo computer è collegato lì, alla fine si disconnetterà: collegati alla nuova rete.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>Dai un nome al tuo hotspot e scegli un solo ripetitore</h3><label class="check"><input type="checkbox"> fatto</label></div>
+            <div class="step-head"><h3>Collegati al tuo hotspot e scegli un solo ripetitore</h3><label class="check"><input type="checkbox"> fatto</label></div>
             <div class="step-body">
-              <p>Apri <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> e accedi. GL.iNet ha una sua pagina del ripetitore che modifica anche il Wi-Fi a monte, quindi usa quella oppure il pannello <b>Internet source</b> di AirplaneMode, non entrambi.</p>
+              <p>Collega i tuoi dispositivi all'hotspot: <code>airplane.mode-</code> seguito dalla parte finale dell'indirizzo MAC del box (a meno che tu non gli avessi già dato un nome), con la password mostrata dall'installer. Puoi rinominarlo o cambiarne la password quando vuoi nel pannello di amministrazione, <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>.</p>
+              <p>GL.iNet ha una sua pagina del ripetitore che modifica anche il Wi-Fi a monte, quindi usa quella oppure il pannello <b>Internet source</b> di AirplaneMode, non entrambi.</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "Lascia attiva la protezione dal DNS rebinding",
   "does.wireguard": "Installa WireGuard per la VPN di casa",
   "does.no-wireguard": "Salta WireGuard",
+  "does.hotspot": "Rinomina l'hotspot predefinito del firmware in {name}, con una nuova password; un nome scelto da te resta com'è",
   "does.apps-model": "Scarica e avvia le app e il modello linguistico, poi controlla che il pannello di amministrazione possa gestire il router",
   "does.apps": "Scarica e avvia le app, poi controlla che il pannello di amministrazione possa gestire il router",
-  "does.password": "Mostra la tua password di amministratore"
+  "does.password": "Mostra la tua password di amministratore e il nome e la password dell'hotspot"
 }
 </script>
 <script src="../assets/site.js"></script>

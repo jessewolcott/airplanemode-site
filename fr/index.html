@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>Lancer l'installeur</h3><label class="check"><input type="checkbox"> fait</label></div>
             <div class="step-body">
-              <p>Ouvrez un terminal (PowerShell sous Windows, Terminal sur Mac), connectez-vous avec <code class="ssh">ssh root@192.168.2.1</code>, puis collez ceci. Il vérifie le routeur, installe tout (environ 3,8 Go) et affiche votre mot de passe d'administration à la fin.</p>
+              <p>Ouvrez un terminal (PowerShell sous Windows, Terminal sur Mac), connectez-vous avec <code class="ssh">ssh root@192.168.2.1</code>, puis collez ceci. Il vérifie le routeur, installe tout (environ 3,8 Go) et affiche à la fin votre mot de passe d'administration ainsi que le nom et le mot de passe du point d'accès. S'il a renommé le point d'accès et que votre ordinateur y est connecté, il sera déconnecté à la fin : rejoignez le nouveau réseau.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>Nommer votre point d'accès</h3><label class="check"><input type="checkbox"> fait</label></div>
+            <div class="step-head"><h3>Rejoindre votre point d'accès</h3><label class="check"><input type="checkbox"> fait</label></div>
             <div class="step-body">
-              <p>Ouvrez <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, connectez-vous avec le mot de passe affiché par l'installeur, puis donnez un nom et un mot de passe à votre point d'accès. Vos appareils s'en souviendront ensuite, où que vous alliez.</p>
+              <p>Connectez vos téléphones et ordinateurs portables au point d'accès : il s'appelle <code>airplane.mode-</code> suivi de la fin de l'adresse MAC du boîtier (sauf si vous l'aviez déjà nommé), avec le mot de passe affiché par l'installeur. Vos appareils s'en souviendront ensuite, où que vous alliez.</p>
+              <p>Renommez-le ou changez son mot de passe quand vous voulez dans le panneau d'administration : <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, en vous connectant avec le mot de passe d'administration affiché par l'installeur.</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>Lancer l'installeur</h3><label class="check"><input type="checkbox"> fait</label></div>
             <div class="step-body">
-              <p>Collez ceci dans le même shell. Il vérifie le routeur, installe tout et affiche votre mot de passe d'administration à la fin.</p>
+              <p>Collez ceci dans le même shell. Il vérifie le routeur, installe tout et affiche à la fin votre mot de passe d'administration ainsi que le nom et le mot de passe du point d'accès. S'il a renommé le point d'accès et que votre ordinateur y est connecté, il sera déconnecté à la fin : rejoignez le nouveau réseau.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>Nommer votre point d'accès et choisir un seul répéteur</h3><label class="check"><input type="checkbox"> fait</label></div>
+            <div class="step-head"><h3>Rejoindre votre point d'accès et choisir un seul répéteur</h3><label class="check"><input type="checkbox"> fait</label></div>
             <div class="step-body">
-              <p>Ouvrez <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> et connectez-vous. GL.iNet a sa propre page de répéteur, qui modifie aussi le Wi-Fi amont : utilisez soit celle-ci, soit le panneau <b>Internet source</b> d'AirplaneMode, pas les deux.</p>
+              <p>Connectez vos appareils au point d'accès : <code>airplane.mode-</code> suivi de la fin de l'adresse MAC du boîtier (sauf si vous l'aviez déjà nommé), avec le mot de passe affiché par l'installeur. Renommez-le ou changez son mot de passe quand vous voulez dans le panneau d'administration, <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>.</p>
+              <p>GL.iNet a sa propre page de répéteur, qui modifie aussi le Wi-Fi amont : utilisez soit celle-ci, soit le panneau <b>Internet source</b> d'AirplaneMode, pas les deux.</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "Laisse activée la protection contre le DNS rebinding",
   "does.wireguard": "Installe WireGuard pour le VPN domestique",
   "does.no-wireguard": "N'installe pas WireGuard",
+  "does.hotspot": "Renomme le point d'accès par défaut du firmware en {name}, avec un nouveau mot de passe ; un nom que vous avez choisi reste tel quel",
   "does.apps-model": "Télécharge et démarre les applis et le modèle de langage, puis vérifie que le panneau d'administration peut piloter le routeur",
   "does.apps": "Télécharge et démarre les applis, puis vérifie que le panneau d'administration peut piloter le routeur",
-  "does.password": "Affiche votre mot de passe d'administration"
+  "does.password": "Affiche votre mot de passe d'administration ainsi que le nom et le mot de passe du point d'accès"
 }
 </script>
 <script src="../assets/site.js"></script>

@@ -27,12 +27,12 @@ landing page (`../airplanemode/portal/index.html`); keep them in step.
 | `#lang-hint` | | hidden bar the script shows when the browser prefers another language we have |
 | hero | `57-73` | eyebrow, h1, lead, buttons (`#setup`, GitHub), "Early days" note, three phone screenshots (`landing-signin`, `landing-online`, `guide-ask`), decorative (`aria-hidden`) |
 | `#features` | `75-113` | six feature cards with inline SVG icons |
-| `#setup` | `115-237` | device tabs, progress bar, two guides (R6S, GL.iNet) |
-| `#apps` | `239-291` | cards linking to the eleven app repos, mirroring the platform's `portal/apps.json` (names, descriptions, icons in `assets/icons/`) |
-| footer | `294-299` | links: platform, `docs/hardware.md`, `install.sh` (relative), this repo |
-| `<template id="tool-tpl">` | `302-337` | the config tool |
-| `#ui-strings` | `340-361` | the page's UI strings as JSON (translated per language, see i18n.md) |
-| script | `362` | `<script src="assets/site.js">`: everything interactive (shared by all languages) |
+| `#setup` | `115-239` | device tabs, progress bar, two guides (R6S, GL.iNet) |
+| `#apps` | `241-293` | cards linking to the eleven app repos, mirroring the platform's `portal/apps.json` (names, descriptions, icons in `assets/icons/`) |
+| footer | `296-301` | links: platform, `docs/hardware.md`, `install.sh` (relative), this repo |
+| `<template id="tool-tpl">` | `304-339` | the config tool |
+| `#ui-strings` | `342-364` | the page's UI strings as JSON (translated per language, see i18n.md) |
+| script | `365` | `<script src="assets/site.js">`: everything interactive (shared by all languages) |
 
 `assets/drop.png` and `assets/admin-vpn-devices.png` exist but are not referenced by the
 page today.
@@ -48,13 +48,17 @@ NanoPi R6S (`guide-r6s`), step ids:
 name, balenaEtcher or Win32 Disk Imager, SYS LED states drawn with CSS-animated dots),
 `r6s-login` (LAN/WAN cabling, `http://192.168.2.1`, root/`password` or empty, set root
 password), `r6s-adapters` (ACM in the USB 3.0 port, two radios in LuCI), `r6s-install`
-(ssh + the tool), `r6s-done` (open the admin panel, name the hotspot).
+(ssh + the tool; the installer prints the admin password and the hotspot's name and
+password, and a computer on a renamed hotspot is disconnected at the end), `r6s-done` (join
+the hotspot, `airplane.mode-` + the end of the MAC unless already named, with the printed
+password; rename it or change the password any time in the admin panel).
 
 GL.iNet (`guide-glinet`, `hidden` by default), with an "untested on a
 GL.iNet" callout. Step ids: `gl-model` (arm64, 1 GB RAM, 8 GB+ USB/SD), `gl-ssh`
 (`http://192.168.8.1`, ssh), `gl-docker` (static command block `opkg update && opkg install
 dockerd docker docker-compose`, `data_root` in `/etc/config/dockerd`), `gl-install` (the
-tool), `gl-done` (admin panel; use either GL.iNet's repeater page or AirplaneMode's
+tool, same wording about the printed hotspot name and the disconnect), `gl-done` (join the
+hotspot, rename it in the admin panel; use either GL.iNet's repeater page or AirplaneMode's
 Internet source panel, not both).
 
 Each install step contains an empty `<div class="tool-slot">`; the single tool instance is
@@ -141,11 +145,12 @@ visible HTML adds a green non-selectable `# ` prompt (`.p`, `user-select: none`)
 
 `render()` also:
 - sets the tool header to the device label (`T["device.<id>"]`);
-- fills the "What it does" list (`.t-does`) with eight bullets from `T["does.*"]` (`fmt`
+- fills the "What it does" list (`.t-does`) with nine bullets from `T["does.*"]` (`fmt`
   escapes the string, then fills `{dir}`, `{profile}`, `{user}`, `{name}`, `{ip}` with
   already-escaped HTML), that reflect the options
   (install dir, profile name, `airplane.mode` -> IP, rebind on/off, WireGuard yes/no,
-  "and the language model" only on R6S);
+  the hotspot rename to `airplane.mode-…`, "and the language model" only on R6S, and the
+  admin password plus the hotspot's name and password);
 - rewrites every `code.ssh` inside the selected guide to `ssh root@<ip>`, where ip is the
   valid typed LAN address or the device default;
 - saves all field values to `am.opts`.

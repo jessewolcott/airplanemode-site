@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>Ejecuta el instalador</h3><label class="check"><input type="checkbox"> hecho</label></div>
             <div class="step-body">
-              <p>Abre un terminal (PowerShell en Windows, Terminal en Mac), conéctate con <code class="ssh">ssh root@192.168.2.1</code> y pega esto. Comprueba el router, lo instala todo (unos 3,8 GB) y al final muestra tu contraseña de administrador.</p>
+              <p>Abre un terminal (PowerShell en Windows, Terminal en Mac), conéctate con <code class="ssh">ssh root@192.168.2.1</code> y pega esto. Comprueba el router, lo instala todo (unos 3,8 GB) y al final muestra tu contraseña de administrador y el nombre y la contraseña del punto de acceso. Si le cambió el nombre al punto de acceso y tu ordenador está conectado a él, se desconectará al final: conéctate a la red nueva.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>Ponle nombre a tu punto de acceso</h3><label class="check"><input type="checkbox"> hecho</label></div>
+            <div class="step-head"><h3>Conéctate a tu punto de acceso</h3><label class="check"><input type="checkbox"> hecho</label></div>
             <div class="step-body">
-              <p>Abre <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, inicia sesión con la contraseña que mostró el instalador y ponle a tu punto de acceso un nombre y una contraseña. A partir de ahí tus dispositivos lo recuerdan, vayas donde vayas.</p>
+              <p>Conecta tus móviles y portátiles al punto de acceso: se llama <code>airplane.mode-</code> seguido del final de la dirección MAC de la caja (salvo que ya le hubieras puesto nombre), con la contraseña que mostró el instalador. A partir de ahí tus dispositivos lo recuerdan, vayas donde vayas.</p>
+              <p>Cámbiale el nombre o la contraseña cuando quieras en el panel de administración: <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, iniciando sesión con la contraseña de administrador que mostró el instalador.</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>Ejecuta el instalador</h3><label class="check"><input type="checkbox"> hecho</label></div>
             <div class="step-body">
-              <p>Pega esto en la misma consola. Comprueba el router, lo instala todo y al final muestra tu contraseña de administrador.</p>
+              <p>Pega esto en la misma consola. Comprueba el router, lo instala todo y al final muestra tu contraseña de administrador y el nombre y la contraseña del punto de acceso. Si le cambió el nombre al punto de acceso y tu ordenador está conectado a él, se desconectará al final: conéctate a la red nueva.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>Ponle nombre a tu punto de acceso y elige un solo repetidor</h3><label class="check"><input type="checkbox"> hecho</label></div>
+            <div class="step-head"><h3>Conéctate a tu punto de acceso y elige un solo repetidor</h3><label class="check"><input type="checkbox"> hecho</label></div>
             <div class="step-body">
-              <p>Abre <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> e inicia sesión. GL.iNet tiene su propia página de repetidor, que también cambia el wifi de origen, así que usa esa o el panel <b>Internet source</b> de AirplaneMode, pero no las dos.</p>
+              <p>Conecta tus dispositivos al punto de acceso: <code>airplane.mode-</code> seguido del final de la dirección MAC de la caja (salvo que ya le hubieras puesto nombre), con la contraseña que mostró el instalador. Cámbiale el nombre o la contraseña cuando quieras en el panel de administración, <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>.</p>
+              <p>GL.iNet tiene su propia página de repetidor, que también cambia el wifi de origen, así que usa esa o el panel <b>Internet source</b> de AirplaneMode, pero no las dos.</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "Mantiene activada la protección contra DNS rebinding",
   "does.wireguard": "Instala WireGuard para la VPN de casa",
   "does.no-wireguard": "No instala WireGuard",
+  "does.hotspot": "Cambia el nombre del punto de acceso que trae el firmware por {name}, con una contraseña nueva; si ya le pusiste nombre, no lo toca",
   "does.apps-model": "Descarga e inicia las apps y el modelo de lenguaje, y comprueba que el panel de administración puede controlar el router",
   "does.apps": "Descarga e inicia las apps, y comprueba que el panel de administración puede controlar el router",
-  "does.password": "Muestra tu contraseña de administrador"
+  "does.password": "Muestra tu contraseña de administrador y el nombre y la contraseña del punto de acceso"
 }
 </script>
 <script src="../assets/site.js"></script>

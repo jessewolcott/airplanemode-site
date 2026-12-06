@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>Run the installer</h3><label class="check"><input type="checkbox"> done</label></div>
             <div class="step-body">
-              <p>Open a terminal (PowerShell on Windows, Terminal on a Mac), connect with <code class="ssh">ssh root@192.168.2.1</code>, then paste this. It checks the router, installs everything (about 3.8 GB), and prints your admin password at the end.</p>
+              <p>Open a terminal (PowerShell on Windows, Terminal on a Mac), connect with <code class="ssh">ssh root@192.168.2.1</code>, then paste this. It checks the router, installs everything (about 3.8 GB), and prints your admin password and the hotspot's name and password at the end. If it renamed the hotspot and your computer is on it, you'll be disconnected at the end: join the new network.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>Name your hotspot</h3><label class="check"><input type="checkbox"> done</label></div>
+            <div class="step-head"><h3>Join your hotspot</h3><label class="check"><input type="checkbox"> done</label></div>
             <div class="step-body">
-              <p>Open <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, sign in with the password the installer printed, and give your hotspot a name and password. Your devices remember it from then on, everywhere you go.</p>
+              <p>Join the hotspot on your phones and laptops: it's called <code>airplane.mode-</code> plus the end of the box's MAC address (unless you'd named it already), with the password the installer printed. Your devices remember it from then on, everywhere you go.</p>
+              <p>Rename it or change the password any time in the admin panel: <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, signed in with the admin password the installer printed.</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>Run the installer</h3><label class="check"><input type="checkbox"> done</label></div>
             <div class="step-body">
-              <p>Paste this into the same shell. It checks the router, installs everything, and prints your admin password at the end.</p>
+              <p>Paste this into the same shell. It checks the router, installs everything, and prints your admin password and the hotspot's name and password at the end. If it renamed the hotspot and your computer is on it, you'll be disconnected at the end: join the new network.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>Name your hotspot, and pick one repeater</h3><label class="check"><input type="checkbox"> done</label></div>
+            <div class="step-head"><h3>Join your hotspot, and pick one repeater</h3><label class="check"><input type="checkbox"> done</label></div>
             <div class="step-body">
-              <p>Open <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> and sign in. GL.iNet has its own repeater page that also edits the upstream Wi-Fi, so use either it or AirplaneMode's <b>Internet source</b> panel, not both.</p>
+              <p>Join the hotspot on your devices: <code>airplane.mode-</code> plus the end of the box's MAC address (unless you'd named it already), with the password the installer printed. Rename it or change the password any time in the admin panel, <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>.</p>
+              <p>GL.iNet has its own repeater page that also edits the upstream Wi-Fi, so use either it or AirplaneMode's <b>Internet source</b> panel, not both.</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "Keeps DNS rebind protection on",
   "does.wireguard": "Installs WireGuard for the home VPN",
   "does.no-wireguard": "Skips WireGuard",
+  "does.hotspot": "Renames the firmware's default hotspot to {name} with a new password; a name you chose stays",
   "does.apps-model": "Downloads and starts the apps and the language model, then checks the admin panel can control the router",
   "does.apps": "Downloads and starts the apps, then checks the admin panel can control the router",
-  "does.password": "Prints your admin password"
+  "does.password": "Prints your admin password and the hotspot's name and password"
 }
 </script>
 <script src="assets/site.js"></script>

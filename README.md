@@ -30,8 +30,11 @@ clones the platform repo to `/opt/airplanemode`, copies the device's hardware pr
 `.env` with the router's real LAN address, then runs the platform's own
 `scripts/router-setup.sh` and `scripts/update.sh`. Finally it checks that the admin service
 can log in to the router's API, falls back to `http://<LAN_IP>/ubus` if the Docker gateway
-is blocked, and prints the addresses and the admin password. Running it again updates the
-install and keeps `.env`.
+is blocked, and prints the addresses, the admin password and the hotspot's name and
+password. If router-setup.sh renamed a hotspot that still had the firmware's default name
+(to `airplane.mode-XXXXXX` with a new password), the Wi-Fi switches to it 10 seconds after
+the installer finishes, so an SSH session over the old hotspot survives the downloads.
+Running it again updates the install and keeps `.env`.
 
 Options (`sh -s -- --help`): `--device nanopi-r6s|glinet`, `--lan-ip`, `--wan`,
 `--keep-rebind`, `--no-wireguard`, `--dir`, `--branch`.

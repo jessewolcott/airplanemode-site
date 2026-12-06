@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>运行安装程序</h3><label class="check"><input type="checkbox"> 完成</label></div>
             <div class="step-body">
-              <p>打开终端（Windows 上用 PowerShell，Mac 上用“终端”），用 <code class="ssh">ssh root@192.168.2.1</code> 连接，然后粘贴下面的命令。它会检查路由器、安装所有组件（约 3.8 GB），最后显示你的管理员密码。</p>
+              <p>打开终端（Windows 上用 PowerShell，Mac 上用“终端”），用 <code class="ssh">ssh root@192.168.2.1</code> 连接，然后粘贴下面的命令。它会检查路由器、安装所有组件（约 3.8 GB），最后显示你的管理员密码，以及热点的名称和密码。如果它给热点改了名，而你的电脑正连着这个热点，结束时就会断开：请连接新的网络。</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>给热点起个名字</h3><label class="check"><input type="checkbox"> 完成</label></div>
+            <div class="step-head"><h3>连接你的热点</h3><label class="check"><input type="checkbox"> 完成</label></div>
             <div class="step-body">
-              <p>打开 <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>，用安装程序显示的密码登录，然后给热点设好名称和密码。之后无论走到哪里，你的设备都会记住它。</p>
+              <p>在手机和笔记本上连接热点：名称是 <code>airplane.mode-</code> 加上盒子 MAC 地址的末尾几位（如果你之前已经给它起过名，则保持不变），密码就是安装程序显示的那个。之后无论走到哪里，你的设备都会记住它。</p>
+              <p>随时可以在管理面板里改名或改密码：<a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>，用安装程序显示的管理员密码登录。</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>运行安装程序</h3><label class="check"><input type="checkbox"> 完成</label></div>
             <div class="step-body">
-              <p>把它粘贴到同一个命令行里。它会检查路由器、安装所有组件，最后显示你的管理员密码。</p>
+              <p>把它粘贴到同一个命令行里。它会检查路由器、安装所有组件，最后显示你的管理员密码，以及热点的名称和密码。如果它给热点改了名，而你的电脑正连着这个热点，结束时就会断开：请连接新的网络。</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>给热点起名，并只用一种中继方式</h3><label class="check"><input type="checkbox"> 完成</label></div>
+            <div class="step-head"><h3>连接热点，并只用一种中继方式</h3><label class="check"><input type="checkbox"> 完成</label></div>
             <div class="step-body">
-              <p>打开 <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> 并登录。GL.iNet 有自己的中继页面，也会修改上游 Wi-Fi，所以它和 AirplaneMode 的 <b>Internet source</b> 面板只能二选一，不要同时使用。</p>
+              <p>在你的设备上连接热点：<code>airplane.mode-</code> 加上盒子 MAC 地址的末尾几位（如果你之前已经给它起过名，则保持不变），密码就是安装程序显示的那个。随时可以在管理面板 <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> 里改名或改密码。</p>
+              <p>GL.iNet 有自己的中继页面，也会修改上游 Wi-Fi，所以它和 AirplaneMode 的 <b>Internet source</b> 面板只能二选一，不要同时使用。</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "保留 DNS 重绑定保护",
   "does.wireguard": "安装 WireGuard，用于家庭 VPN",
   "does.no-wireguard": "不安装 WireGuard",
+  "does.hotspot": "把固件默认的热点改名为 {name}，并设置新密码；你自己起的名字不会改动",
   "does.apps-model": "下载并启动各个应用和语言模型，然后检查管理面板能否控制路由器",
   "does.apps": "下载并启动各个应用，然后检查管理面板能否控制路由器",
-  "does.password": "显示你的管理员密码"
+  "does.password": "显示你的管理员密码，以及热点的名称和密码"
 }
 </script>
 <script src="../assets/site.js"></script>

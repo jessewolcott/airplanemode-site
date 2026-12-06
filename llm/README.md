@@ -16,7 +16,8 @@ and builds the exact install command with a small config tool. The installer is 
 POSIX-sh wrapper** that runs under OpenWrt's busybox ash: it checks the router, fetches the
 platform repo (`jessewolcott/airplanemode`) to `/opt/airplanemode`, writes `.env` from the
 device's hardware profile, then hands off to the platform's own `scripts/router-setup.sh`
-and `scripts/update.sh`, probes the router API and prints the admin password. **The site is
+and `scripts/update.sh`, probes the router API and prints the admin password and the
+hotspot's name and password (switching a renamed hotspot over at the very end). **The site is
 live at https://airplanemode.xin** (GitHub Pages with its own domain, decision 0019, which
 superseded 0012), and the install command fetches `https://airplanemode.xin/install.sh`. CI runs shellcheck and the installer inside a real OpenWrt 24.10 arm64 rootfs
 (qemu) with a stub `docker`. Nothing has been run on real hardware.
@@ -41,7 +42,7 @@ superseded 0012), and the install command fetches `https://airplanemode.xin/inst
 | `assets/site.css`, `assets/site.js` | style and behaviour shared by all seven pages |
 | `i18n/<lang>.json`, `i18n/allowlist.json` | translations (English text -> translation) and the names/commands that stay English |
 | `tools/build_i18n.py`, `tools/check_i18n.py` | the generator and the CI check (stdlib Python) |
-| `install.sh` | the installer (292 lines; `main()` at `install.sh:262`, invoked at `install.sh:291-292`) |
+| `install.sh` | the installer (329 lines; `main()` at `install.sh:299`, invoked at `install.sh:328-329`) |
 | `assets/` | `icon.svg`, `apple-touch-icon.png`, screenshots copied from the platform repo (`portal/`, `docs/screenshots/`) |
 | `tests/openwrt-run.sh` | CI test script, runs inside the OpenWrt container |
 | `tests/docker-stub` | fake `docker` binary bind-mounted over `/usr/bin/docker` in the test |

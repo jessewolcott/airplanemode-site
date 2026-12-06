@@ -181,14 +181,15 @@
           <li data-step="r6s-install">
             <div class="step-head"><h3>Chạy trình cài đặt</h3><label class="check"><input type="checkbox"> xong</label></div>
             <div class="step-body">
-              <p>Mở cửa sổ dòng lệnh (PowerShell trên Windows, Terminal trên Mac), kết nối bằng <code class="ssh">ssh root@192.168.2.1</code>, rồi dán đoạn dưới đây vào. Nó kiểm tra router, cài mọi thứ (khoảng 3,8 GB) và cuối cùng in ra mật khẩu quản trị của bạn.</p>
+              <p>Mở cửa sổ dòng lệnh (PowerShell trên Windows, Terminal trên Mac), kết nối bằng <code class="ssh">ssh root@192.168.2.1</code>, rồi dán đoạn dưới đây vào. Nó kiểm tra router, cài mọi thứ (khoảng 3,8 GB) và cuối cùng in ra mật khẩu quản trị của bạn cùng tên và mật khẩu của điểm phát Wi-Fi. Nếu nó đã đổi tên điểm phát và máy tính của bạn đang kết nối vào đó, máy sẽ bị ngắt kết nối ở cuối: hãy kết nối vào mạng mới.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="r6s-done">
-            <div class="step-head"><h3>Đặt tên cho điểm phát Wi-Fi</h3><label class="check"><input type="checkbox"> xong</label></div>
+            <div class="step-head"><h3>Kết nối vào điểm phát Wi-Fi</h3><label class="check"><input type="checkbox"> xong</label></div>
             <div class="step-body">
-              <p>Mở <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, đăng nhập bằng mật khẩu mà trình cài đặt đã in ra, rồi đặt tên và mật khẩu cho điểm phát Wi-Fi. Từ đó, thiết bị của bạn sẽ tự nhớ nó, dù bạn đi đâu.</p>
+              <p>Kết nối điện thoại và máy tính xách tay vào điểm phát Wi-Fi: tên của nó là <code>airplane.mode-</code> cộng với phần cuối địa chỉ MAC của hộp (trừ khi bạn đã đặt tên cho nó từ trước), mật khẩu là mật khẩu mà trình cài đặt đã in ra. Từ đó, thiết bị của bạn sẽ tự nhớ nó, dù bạn đi đâu.</p>
+              <p>Bạn có thể đổi tên hoặc mật khẩu bất cứ lúc nào trong trang quản trị: <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>, đăng nhập bằng mật khẩu quản trị mà trình cài đặt đã in ra.</p>
             </div>
           </li>
         </ol>
@@ -221,14 +222,15 @@
           <li data-step="gl-install">
             <div class="step-head"><h3>Chạy trình cài đặt</h3><label class="check"><input type="checkbox"> xong</label></div>
             <div class="step-body">
-              <p>Dán đoạn dưới đây vào cùng shell đó. Nó kiểm tra router, cài mọi thứ và cuối cùng in ra mật khẩu quản trị của bạn.</p>
+              <p>Dán đoạn dưới đây vào cùng shell đó. Nó kiểm tra router, cài mọi thứ và cuối cùng in ra mật khẩu quản trị của bạn cùng tên và mật khẩu của điểm phát Wi-Fi. Nếu nó đã đổi tên điểm phát và máy tính của bạn đang kết nối vào đó, máy sẽ bị ngắt kết nối ở cuối: hãy kết nối vào mạng mới.</p>
               <div class="tool-slot"></div>
             </div>
           </li>
           <li data-step="gl-done">
-            <div class="step-head"><h3>Đặt tên cho điểm phát Wi-Fi và chỉ dùng một trang lặp sóng</h3><label class="check"><input type="checkbox"> xong</label></div>
+            <div class="step-head"><h3>Kết nối vào điểm phát Wi-Fi và chỉ dùng một trang lặp sóng</h3><label class="check"><input type="checkbox"> xong</label></div>
             <div class="step-body">
-              <p>Mở <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a> và đăng nhập. GL.iNet có trang lặp sóng (repeater) riêng, trang này cũng chỉnh Wi-Fi nguồn, nên hãy dùng trang đó hoặc bảng <b>Internet source</b> của AirplaneMode, đừng dùng cả hai.</p>
+              <p>Kết nối thiết bị của bạn vào điểm phát Wi-Fi: <code>airplane.mode-</code> cộng với phần cuối địa chỉ MAC của hộp (trừ khi bạn đã đặt tên cho nó từ trước), mật khẩu là mật khẩu mà trình cài đặt đã in ra. Bạn có thể đổi tên hoặc mật khẩu bất cứ lúc nào trong trang quản trị, <a class="admin-link" href="http://airplane.mode:8080/admin/" rel="noopener">http://airplane.mode:8080/admin/</a>.</p>
+              <p>GL.iNet có trang lặp sóng (repeater) riêng, trang này cũng chỉnh Wi-Fi nguồn, nên hãy dùng trang đó hoặc bảng <b>Internet source</b> của AirplaneMode, đừng dùng cả hai.</p>
             </div>
           </li>
         </ol>
@@ -354,9 +356,10 @@
   "does.rebind-on": "Giữ nguyên chế độ chống DNS rebinding",
   "does.wireguard": "Cài WireGuard cho VPN về nhà",
   "does.no-wireguard": "Bỏ qua WireGuard",
+  "does.hotspot": "Đổi tên điểm phát Wi-Fi mặc định của firmware thành {name}, kèm mật khẩu mới; tên do bạn tự đặt thì giữ nguyên",
   "does.apps-model": "Tải về và khởi động các ứng dụng cùng mô hình ngôn ngữ, rồi kiểm tra bảng quản trị có điều khiển được router không",
   "does.apps": "Tải về và khởi động các ứng dụng, rồi kiểm tra bảng quản trị có điều khiển được router không",
-  "does.password": "In ra mật khẩu quản trị của bạn"
+  "does.password": "In ra mật khẩu quản trị của bạn cùng tên và mật khẩu của điểm phát Wi-Fi"
 }
 </script>
 <script src="../assets/site.js"></script>
